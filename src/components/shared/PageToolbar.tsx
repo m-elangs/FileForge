@@ -43,7 +43,7 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
   onExtractSelected,
   onReset,
   onExport,
-  exportLabel = 'Download PDF',
+  exportLabel = 'Unduh PDF',
   isProcessing = false,
   hasChanges = false,
 }) => {
@@ -54,7 +54,7 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
       {/* Selection Controls */}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-1 rounded bg-secondary px-2.5 py-1 font-mono text-xs font-medium text-foreground tabular-nums">
-          {selectedCount} / {totalPages} selected
+          {selectedCount} / {totalPages} dipilih
         </span>
 
         <Button
@@ -65,7 +65,7 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
           disabled={selectedCount === totalPages || totalPages === 0}
         >
           <CheckSquare className="h-3.5 w-3.5" />
-          <span>Select All</span>
+          <span>Pilih Semua</span>
         </Button>
 
         <Button
@@ -76,7 +76,7 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
           disabled={!hasSelection}
         >
           <Square className="h-3.5 w-3.5" />
-          <span>Deselect</span>
+          <span>Batal Pilih</span>
         </Button>
 
         {(onRotateLeft || onRotateRight || onDuplicateSelected || onDeleteSelected) && (
@@ -90,10 +90,10 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
             size="sm"
             onClick={onRotateLeft}
             disabled={!hasSelection}
-            title="Rotate selected counterclockwise (-90°)"
+            title="Putar halaman terpilih ke kiri (-90°)"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Rotate Left</span>
+            <span className="hidden lg:inline">Putar Kiri</span>
           </Button>
         )}
 
@@ -104,10 +104,10 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
             size="sm"
             onClick={onRotateRight}
             disabled={!hasSelection}
-            title="Rotate selected clockwise (+90°)"
+            title="Putar halaman terpilih ke kanan (+90°)"
           >
             <RotateCw className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Rotate Right</span>
+            <span className="hidden lg:inline">Putar Kanan</span>
           </Button>
         )}
 
@@ -118,10 +118,10 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
             size="sm"
             onClick={onDuplicateSelected}
             disabled={!hasSelection}
-            title="Duplicate selected pages"
+            title="Duplikat halaman terpilih"
           >
             <Copy className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Duplicate</span>
+            <span className="hidden lg:inline">Duplikat</span>
           </Button>
         )}
 
@@ -132,10 +132,10 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
             size="sm"
             onClick={onExtractSelected}
             disabled={!hasSelection || isProcessing}
-            title="Extract selected pages as a separate PDF"
+            title="Ekstrak halaman terpilih sebagai PDF terpisah"
           >
             <FileOutput className="h-3.5 w-3.5" />
-            <span>Extract ({selectedCount})</span>
+            <span>Ekstrak ({selectedCount})</span>
           </Button>
         )}
 
@@ -149,12 +149,12 @@ export const PageToolbar: React.FC<PageToolbarProps> = ({
             className="text-destructive hover:bg-destructive/10 hover:text-destructive"
             title={
               selectedCount >= totalPages
-                ? 'Cannot delete all pages in the document'
-                : 'Delete selected pages'
+                ? 'Tidak dapat menghapus seluruh halaman dokumen'
+                : 'Hapus halaman terpilih'
             }
           >
             <Trash2 className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Delete</span>
+            <span className="hidden lg:inline">Hapus</span>
           </Button>
         )}
       </div>

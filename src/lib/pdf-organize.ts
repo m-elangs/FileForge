@@ -14,7 +14,7 @@ export async function buildOrganizedPdf(
   onProgress?: (percent: number) => void
 ): Promise<Blob> {
   if (pages.length === 0) {
-    throw new Error('At least one page is required to generate a PDF.')
+    throw new Error('Minimal satu halaman diperlukan untuk membuat PDF.')
   }
 
   let srcDoc: PDFDocument

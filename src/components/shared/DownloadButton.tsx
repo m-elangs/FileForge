@@ -15,7 +15,7 @@ export interface DownloadButtonProps extends Omit<ButtonProps, 'onClick'> {
 export const DownloadButton: React.FC<DownloadButtonProps> = ({
   blob,
   filename = 'download',
-  label = 'Download',
+  label = 'Unduh',
   showSize = false,
   loading = false,
   onDownload,

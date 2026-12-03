@@ -20,16 +20,16 @@ export function formatPdfError(err: unknown, filename?: string): string {
       message.toLowerCase().includes('password') ||
       message.toLowerCase().includes('encrypted')
     ) {
-      return `${prefix}This PDF is password-protected or encrypted. Please unlock it before processing.`
+      return `${prefix}PDF ini dilindungi kata sandi atau terenkripsi. Harap buka kunci dokumen terlebih dahulu.`
     }
     if (name === 'InvalidPDFException' || message.toLowerCase().includes('invalid pdf')) {
-      return `${prefix}This file is corrupted or is not a valid PDF document.`
+      return `${prefix}File ini rusak atau bukan dokumen PDF yang valid.`
     }
     if (message) {
       return `${prefix}${message}`
     }
   }
-  return `${prefix}Unable to read this PDF document. Please verify the file is valid and unencrypted.`
+  return `${prefix}Tidak dapat membaca dokumen PDF ini. Pastikan file valid dan tidak terenkripsi.`
 }
 
 export async function loadPdfJsDocument(data: ArrayBuffer | Uint8Array): Promise<pdfjsLib.PDFDocumentProxy> {

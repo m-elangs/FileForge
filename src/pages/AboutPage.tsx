@@ -13,19 +13,19 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 const techStack = [
   {
     name: 'PDF.js',
-    role: 'High-accuracy local PDF page rendering and visual thumbnail generation.',
+    role: 'Rendering halaman PDF lokal berakurasi tinggi dan pembuatan pratinjau thumbnail visual.',
   },
   {
     name: 'pdf-lib',
-    role: 'Lossless PDF merging, page reordering, rotation, extraction, and object-stream optimization.',
+    role: 'Penggabungan PDF lossless, pengurutan halaman, rotasi, ekstraksi, dan optimasi object-stream.',
   },
   {
     name: 'HTML5 Canvas & Image Compression',
-    role: 'Client-side JPEG, PNG, and WebP encoding, resizing, and embedded image downsampling.',
+    role: 'Encoding JPEG, PNG, dan WebP di sisi klien, pengubahan ukuran, serta downsampling gambar tertanam.',
   },
   {
     name: 'JSZip',
-    role: 'In-memory archive bundling so multi-file outputs download cleanly in a single click.',
+    role: 'Pengemasan arsip di dalam memori sehingga hasil multi-file dapat diunduh sekaligus dalam satu klik.',
   },
 ]
 
@@ -35,13 +35,13 @@ export const AboutPage: React.FC = () => {
       <div className="space-y-3 border-b border-border pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary">
           <FileStack className="h-4 w-4" />
-          <span>About FileForge</span>
+          <span>Tentang FileForge</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Built for Fast, Honest, Local Document Workflows.
+          Dibangun untuk Alur Kerja Dokumen Lokal yang Cepat dan Jujur.
         </h1>
         <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-          FileForge was created to solve a common frustration: everyday tasks like merging two PDFs, rotating a scanned page, or shrinking an image shouldn’t require uploading private documents to unknown servers or hitting paywalls.
+          FileForge hadir untuk mengatasi masalah sederhana: pekerjaan harian seperti menggabungkan dua PDF, memutar halaman hasil pindaian, atau memperkecil ukuran gambar seharusnya tidak memaksa Anda mengunggah dokumen pribadi ke server asing atau terhalang paywall.
         </p>
       </div>
 
@@ -50,11 +50,11 @@ export const AboutPage: React.FC = () => {
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
               <Cpu className="h-4 w-4 text-primary" />
-              <CardTitle className="text-base">Local-First Engineering</CardTitle>
+              <CardTitle className="text-base">Rekayasa Local-First</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground leading-relaxed">
-            Modern browsers are capable execution environments. By running PDF manipulation and image compression directly on the client, FileForge eliminates upload bottlenecks, cloud hosting costs, and data-exposure risks simultaneously.
+            Browser modern sudah sangat mumpuni untuk memproses dokumen. Dengan menjalankan manipulasi PDF dan kompresi gambar langsung di perangkat pengguna, FileForge menghilangkan waktu tunggu upload serta risiko kebocoran data sekaligus.
           </CardContent>
         </Card>
 
@@ -62,11 +62,11 @@ export const AboutPage: React.FC = () => {
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-              <CardTitle className="text-base">Transparent Output Metrics</CardTitle>
+              <CardTitle className="text-base">Metrik Output yang Transparan</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground leading-relaxed">
-            File compression is governed by math, not marketing. When a PDF or image is already optimally encoded, FileForge tells you clearly rather than inflating claims or silently degrading text clarity without warning.
+            Kompresi file tunduk pada hukum matematika, bukan sekadar pemasaran. Saat PDF atau gambar sudah terkompresi optimal, FileForge menyampaikannya dengan jujur alih-alih mengklaim penghematan palsu atau merusak ketajaman teks tanpa peringatan.
           </CardContent>
         </Card>
       </div>
@@ -75,7 +75,7 @@ export const AboutPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-primary" />
           <h2 className="text-xl font-bold tracking-tight text-foreground">
-            Core Client-Side Stack
+            Teknologi Inti Client-Side
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -96,19 +96,19 @@ export const AboutPage: React.FC = () => {
       <div className="rounded-lg border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h3 className="text-base font-semibold text-foreground">
-            Ready to manage your documents?
+            Siap mengelola dokumen Anda?
           </h3>
           <p className="text-sm text-muted-foreground">
-            Jump straight into any utility—no registration required.
+            Langsung gunakan alat yang Anda butuhkan—tanpa perlu registrasi.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Button asChild variant="outline" size="sm">
-            <Link to="/organize-pdf">Organize PDF</Link>
+            <Link to="/organize-pdf">Atur Halaman PDF</Link>
           </Button>
           <Button asChild size="sm">
             <Link to="/compress">
-              <span>Compress Files</span>
+              <span>Kompres File</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Button>

@@ -15,38 +15,38 @@ export const Footer: React.FC = () => {
               <span className="text-base font-bold tracking-tight">FileForge</span>
             </Link>
             <p className="max-w-md text-sm text-muted-foreground leading-relaxed">
-              Professional document and image utilities built to run entirely inside your browser.
-              Zero server uploads, zero accounts, and complete ownership of your files.
+              Utilitas dokumen dan gambar profesional yang berjalan sepenuhnya di dalam browser Anda.
+              Tanpa upload ke server, tanpa akun, dan kendali penuh atas file Anda.
             </p>
             <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground pt-1">
               <Lock className="h-3.5 w-3.5 text-emerald-600" />
-              <span>Files never leave your device. All processing runs via WebAssembly & HTML5 APIs.</span>
+              <span>File tidak pernah keluar dari perangkat Anda. Semua proses berjalan via WebAssembly & HTML5 API.</span>
             </div>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-3">
-              Tools
+              Alat
             </h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link to="/compress" className="hover:text-foreground transition-colors">
-                  Compress Files
+                  Kompres File
                 </Link>
               </li>
               <li>
                 <Link to="/merge-pdf" className="hover:text-foreground transition-colors">
-                  Merge PDF
+                  Gabung PDF
                 </Link>
               </li>
               <li>
                 <Link to="/organize-pdf" className="hover:text-foreground transition-colors">
-                  Organize PDF Pages
+                  Atur Halaman PDF
                 </Link>
               </li>
               <li>
                 <Link to="/split-pdf" className="hover:text-foreground transition-colors">
-                  Split PDF
+                  Pisah PDF
                 </Link>
               </li>
             </ul>
@@ -59,17 +59,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link to="/about" className="hover:text-foreground transition-colors">
-                  About Us
+                  Tentang Kami
                 </Link>
               </li>
               <li>
                 <Link to="/privacy" className="hover:text-foreground transition-colors">
-                  Privacy Policy
+                  Kebijakan Privasi
                 </Link>
               </li>
               <li>
                 <Link to="/#how-it-works" className="hover:text-foreground transition-colors">
-                  How It Works
+                  Cara Kerja
                 </Link>
               </li>
             </ul>
@@ -77,8 +77,8 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} FileForge. Client-side File & PDF Toolkit.</p>
-          <p>No servers · No tracking · Works offline once loaded</p>
+          <p>© {new Date().getFullYear()} FileForge. Toolkit File & PDF Client-Side.</p>
+          <p>Tanpa server · Tanpa pelacakan · Dapat bekerja offline setelah dimuat</p>
         </div>
       </div>
     </footer>

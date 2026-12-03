@@ -181,7 +181,7 @@ export const CompressPage: React.FC = () => {
       (parsedH !== undefined && (!Number.isFinite(parsedH) || parsedH < 1 || parsedH > 12000))
     ) {
       setBatchState('error')
-      setBatchMessage('Resize dimensions must be valid numbers between 1 and 12,000 pixels.')
+      setBatchMessage('Dimensi resize harus berupa angka valid antara 1 hingga 12.000 piksel.')
       return
     }
 
@@ -206,7 +206,7 @@ export const CompressPage: React.FC = () => {
 
     for (let i = 0; i < items.length; i++) {
       const target = items[i]
-      setBatchMessage(`Compressing ${i + 1} of ${items.length}: ${target.file.name}`)
+      setBatchMessage(`Mengompres ${i + 1} dari ${items.length}: ${target.file.name}`)
       setItems((prev) =>
         prev.map((it) =>
           it.id === target.id ? { ...it, status: 'processing', progress: 5, errorMessage: undefined } : it
@@ -255,7 +255,7 @@ export const CompressPage: React.FC = () => {
         )
       } catch (err) {
         errorCount++
-        const msg = err instanceof Error ? err.message : 'Compression failed for this file.'
+        const msg = err instanceof Error ? err.message : 'Kompresi gagal untuk file ini.'
         setItems((prev) =>
           prev.map((it) =>
             it.id === target.id
@@ -270,19 +270,17 @@ export const CompressPage: React.FC = () => {
 
     if (errorCount > 0 && reducedCount === 0 && optimalCount === 0) {
       setBatchState('error')
-      setBatchMessage(`Failed to process ${errorCount} file${errorCount > 1 ? 's' : ''}.`)
+      setBatchMessage(`Gagal memproses ${errorCount} file.`)
     } else if (optimalCount > 0 && reducedCount === 0) {
       setBatchState('warning')
       setBatchMessage(
-        `Finished processing. Output was not smaller than the original for ${optimalCount} file${
-          optimalCount > 1 ? 's' : ''
-        }—no artificial compression savings claimed.`
+        `Pemrosesan selesai. Output tidak lebih kecil dari file asli untuk ${optimalCount} file—tidak ada penghematan buatan yang diklaim.`
       )
     } else {
       setBatchState('success')
       setBatchMessage(
-        `Compressed ${reducedCount} file${reducedCount === 1 ? '' : 's'} successfully${
-          optimalCount > 0 ? ` (${optimalCount} already optimal)` : ''
+        `Berhasil mengompres ${reducedCount} file${
+          optimalCount > 0 ? ` (${optimalCount} sudah optimal)` : ''
         }.`
       )
     }
@@ -329,27 +327,27 @@ export const CompressPage: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary">
             <Minimize2 className="h-3.5 w-3.5" />
-            <span>Compression Engine</span>
+            <span>Mesin Kompresi</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Compress Images & PDFs
+            Kompres Gambar & PDF
           </h1>
           <p className="text-sm text-muted-foreground">
-            Optimize JPG, PNG, WebP, and PDF files locally with transparent before-and-after metrics.
+            Optimalkan file JPG, PNG, WebP, dan PDF secara lokal dengan metrik sebelum dan sesudah yang transparan.
           </p>
         </div>
 
         {completedItems.length > 1 && (
           <Button onClick={handleDownloadZip} disabled={zipLoading} variant="outline">
             <Archive className="h-4 w-4" />
-            <span>{zipLoading ? 'Building ZIP...' : `Download All as ZIP (${completedItems.length})`}</span>
+            <span>{zipLoading ? 'Membuat ZIP...' : `Unduh Semua sebagai ZIP (${completedItems.length})`}</span>
           </Button>
         )}
       </div>
 
       {validationError && (
         <ErrorState
-          title="Unsupported File Format"
+          title="Format File Tidak Didukung"
           message={validationError}
           onDismiss={() => setValidationError(null)}
         />
@@ -366,11 +364,11 @@ export const CompressPage: React.FC = () => {
             compact={items.length > 0}
             title={
               items.length > 0
-                ? 'Add more images or PDFs'
-                : 'Drop images or PDF documents here'
+                ? 'Tambah gambar atau PDF lainnya'
+                : 'Tarik & lepas gambar atau dokumen PDF di sini'
             }
-            description="Supports batch compression of JPG, JPEG, PNG, WebP, and PDF files."
-            helperText="SUPPORTED: JPG · JPEG · PNG · WEBP · PDF"
+            description="Mendukung kompresi batch untuk file JPG, JPEG, PNG, WebP, dan PDF."
+            helperText="DIDUKUNG: JPG · JPEG · PNG · WEBP · PDF"
             onValidationError={(msg) => setValidationError(msg)}
           />
 
@@ -383,19 +381,19 @@ export const CompressPage: React.FC = () => {
           {summaryStats && (
             <div className="grid grid-cols-3 gap-3 rounded-lg border border-border bg-card p-4 text-center sm:text-left">
               <div>
-                <p className="text-xs text-muted-foreground">Original Total</p>
+                <p className="text-xs text-muted-foreground">Total Asli</p>
                 <p className="mt-0.5 font-mono text-sm sm:text-base font-semibold tabular-nums">
                   {formatFileSize(summaryStats.totalOrig)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Output Total</p>
+                <p className="text-xs text-muted-foreground">Total Output</p>
                 <p className="mt-0.5 font-mono text-sm sm:text-base font-semibold tabular-nums">
                   {formatFileSize(summaryStats.totalOut)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Net Change</p>
+                <p className="text-xs text-muted-foreground">Perubahan Bersih</p>
                 <p
                   className={`mt-0.5 font-mono text-sm sm:text-base font-semibold tabular-nums ${
                     summaryStats.savedBytes > 0 ? 'text-emerald-600' : 'text-amber-700'
@@ -403,7 +401,7 @@ export const CompressPage: React.FC = () => {
                 >
                   {summaryStats.savedBytes > 0
                     ? `-${formatFileSize(summaryStats.savedBytes)} (${summaryStats.pct}%)`
-                    : 'No net reduction'}
+                    : 'Tidak berkurang'}
                 </p>
               </div>
             </div>
@@ -412,14 +410,14 @@ export const CompressPage: React.FC = () => {
           {items.length === 0 ? (
             <EmptyState
               icon={Minimize2}
-              title="No files queued yet"
-              description="Upload one or more JPG, PNG, WebP, or PDF files above to configure compression settings and inspect savings."
+              title="Belum ada file dalam antrean"
+              description="Unggah satu atau lebih file JPG, PNG, WebP, atau PDF di atas untuk mengatur kompresi dan melihat penghematan."
             />
           ) : (
             <FileList
               count={items.length}
-              title="Queued Files"
-              subtitle="Review individual file sizes, compression ratios, and previews."
+              title="Antrean File"
+              subtitle="Periksa ukuran masing-masing file, rasio kompresi, dan pratinjau."
               onClearAll={() => setClearConfirmOpen(true)}
               headerActions={
                 <Button
@@ -429,7 +427,7 @@ export const CompressPage: React.FC = () => {
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>
-                    {completedItems.length > 0 ? 'Re-Compress All' : `Compress ${items.length} File${items.length > 1 ? 's' : ''}`}
+                    {completedItems.length > 0 ? 'Kompres Ulang Semua' : `Kompres ${items.length} File`}
                   </span>
                 </Button>
               }
@@ -465,10 +463,10 @@ export const CompressPage: React.FC = () => {
             <CardHeader className="pb-4">
               <div className="flex items-center gap-2">
                 <Sliders className="h-4 w-4 text-primary" />
-                <CardTitle className="text-base">Compression Settings</CardTitle>
+                <CardTitle className="text-base">Pengaturan Kompresi</CardTitle>
               </div>
               <CardDescription>
-                Adjust optimization parameters for images and PDFs before running.
+                Sesuaikan parameter optimasi untuk gambar dan PDF sebelum diproses.
               </CardDescription>
             </CardHeader>
 
@@ -477,39 +475,44 @@ export const CompressPage: React.FC = () => {
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="image" className="gap-1.5">
                     <ImageIcon className="h-3.5 w-3.5" />
-                    Images
+                    Gambar
                   </TabsTrigger>
                   <TabsTrigger value="pdf" className="gap-1.5">
                     <FileText className="h-3.5 w-3.5" />
-                    PDFs
+                    PDF
                   </TabsTrigger>
                 </TabsList>
 
                 {/* IMAGE SETTINGS TAB */}
                 <TabsContent value="image" className="space-y-4 pt-2">
                   <div className="space-y-2">
-                    <Label>Quality Preset</Label>
+                    <Label>Preset Kualitas</Label>
                     <div className="grid grid-cols-4 gap-1.5">
-                      {(['low', 'medium', 'high', 'custom'] as ImageQualityPreset[]).map(
-                        (preset) => (
-                          <Button
-                            key={preset}
-                            type="button"
-                            size="sm"
-                            variant={imgPreset === preset ? 'default' : 'outline'}
-                            onClick={() => handleImgPresetChange(preset)}
-                            className="capitalize px-2"
-                          >
-                            {preset}
-                          </Button>
-                        )
-                      )}
+                      {(
+                        [
+                          { id: 'low', label: 'Rendah' },
+                          { id: 'medium', label: 'Sedang' },
+                          { id: 'high', label: 'Tinggi' },
+                          { id: 'custom', label: 'Kustom' },
+                        ] as { id: ImageQualityPreset; label: string }[]
+                      ).map((preset) => (
+                        <Button
+                          key={preset.id}
+                          type="button"
+                          size="sm"
+                          variant={imgPreset === preset.id ? 'default' : 'outline'}
+                          onClick={() => handleImgPresetChange(preset.id)}
+                          className="px-2 text-xs"
+                        >
+                          {preset.label}
+                        </Button>
+                      ))}
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <Label>Quality Level</Label>
+                      <Label>Tingkat Kualitas</Label>
                       <span className="font-mono text-xs font-semibold tabular-nums">
                         {imgCustomQuality}%
                       </span>
@@ -525,38 +528,38 @@ export const CompressPage: React.FC = () => {
                       }}
                     />
                     <div className="flex justify-between text-[11px] text-muted-foreground">
-                      <span>30% (Smallest)</span>
-                      <span>100% (Max Fidelity)</span>
+                      <span>30% (Terkecil)</span>
+                      <span>100% (Maksimal)</span>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="img-output-format">Output Format</Label>
+                    <Label htmlFor="img-output-format">Format Output</Label>
                     <Select
                       value={imgOutputFormat}
                       onValueChange={(v) => setImgOutputFormat(v as ImageOutputFormat)}
                     >
                       <SelectTrigger id="img-output-format">
-                        <SelectValue placeholder="Keep original format" />
+                        <SelectValue placeholder="Pertahankan format asli" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="original">Keep Original Format</SelectItem>
-                        <SelectItem value="image/jpeg">Convert to JPEG (.jpg)</SelectItem>
-                        <SelectItem value="image/webp">Convert to WebP (.webp)</SelectItem>
-                        <SelectItem value="image/png">Convert to PNG (.png)</SelectItem>
+                        <SelectItem value="original">Pertahankan Format Asli</SelectItem>
+                        <SelectItem value="image/jpeg">Konversi ke JPEG (.jpg)</SelectItem>
+                        <SelectItem value="image/webp">Konversi ke WebP (.webp)</SelectItem>
+                        <SelectItem value="image/png">Konversi ke PNG (.png)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Resize Dimensions (Optional, px)</Label>
+                    <Label>Ubah Dimensi (Opsional, px)</Label>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <Input
                           type="number"
                           min={1}
                           max={12000}
-                          placeholder="Width (auto)"
+                          placeholder="Lebar (auto)"
                           value={resizeWidth}
                           onChange={(e) => setResizeWidth(e.target.value)}
                         />
@@ -566,14 +569,14 @@ export const CompressPage: React.FC = () => {
                           type="number"
                           min={1}
                           max={12000}
-                          placeholder="Height (auto)"
+                          placeholder="Tinggi (auto)"
                           value={resizeHeight}
                           onChange={(e) => setResizeHeight(e.target.value)}
                         />
                       </div>
                     </div>
                     <p className="text-[11px] text-muted-foreground leading-relaxed">
-                      Enter one dimension to preserve aspect ratio automatically, or leave both blank to keep original dimensions.
+                      Isi salah satu dimensi untuk menjaga rasio aspek otomatis, atau kosongkan keduanya untuk mempertahankan ukuran asli.
                     </p>
                   </div>
                 </TabsContent>
@@ -581,13 +584,13 @@ export const CompressPage: React.FC = () => {
                 {/* PDF SETTINGS TAB */}
                 <TabsContent value="pdf" className="space-y-4 pt-2">
                   <div className="space-y-2">
-                    <Label>PDF Compression Preset</Label>
+                    <Label>Preset Kompresi PDF</Label>
                     <div className="grid grid-cols-3 gap-1.5">
                       {(
                         [
-                          { id: 'low', label: 'Low' },
-                          { id: 'recommended', label: 'Recommended' },
-                          { id: 'high', label: 'High' },
+                          { id: 'low', label: 'Rendah' },
+                          { id: 'recommended', label: 'Disarankan' },
+                          { id: 'high', label: 'Tinggi' },
                         ] as { id: PdfCompressionPreset; label: string }[]
                       ).map((p) => (
                         <Button
@@ -605,7 +608,7 @@ export const CompressPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="pdf-opt-mode">Optimization Strategy</Label>
+                    <Label htmlFor="pdf-opt-mode">Strategi Optimasi</Label>
                     <Select
                       value={pdfMode}
                       onValueChange={(v) => setPdfMode(v as PdfOptimizationMode)}
@@ -615,10 +618,10 @@ export const CompressPage: React.FC = () => {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="non-raster">
-                          Preserve Text & Vectors (Recommended)
+                          Pertahankan Teks & Vector (Disarankan)
                         </SelectItem>
                         <SelectItem value="raster">
-                          Rasterize Pages (Image-Heavy / Scanned)
+                          Rasterisasi Halaman (Banyak Gambar / Scan)
                         </SelectItem>
                       </SelectContent>
                     </Select>
@@ -628,14 +631,14 @@ export const CompressPage: React.FC = () => {
                     <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 space-y-1.5">
                       <div className="flex items-center gap-1.5 font-semibold text-amber-900">
                         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
-                        <span>Rasterization Trade-off Warning</span>
+                        <span>Peringatan Mode Rasterisasi</span>
                       </div>
                       <p className="leading-relaxed">
-                        Each page will be converted into a compressed JPEG image.{' '}
+                        Setiap halaman akan diubah menjadi gambar JPEG terkompresi.{' '}
                         <strong>
-                          Selectable text, clickable links, form fields, and crisp vector details will be lost.
+                          Teks yang dapat diseleksi, tautan, kolom formulir, dan detail vector akan hilang.
                         </strong>{' '}
-                        Use this only for scanned or photo-heavy PDFs.
+                        Gunakan mode ini hanya untuk PDF hasil scan atau yang berisi banyak foto.
                       </p>
                     </div>
                   )}
@@ -643,7 +646,7 @@ export const CompressPage: React.FC = () => {
                   {(pdfMode === 'raster' || pdfPreset !== 'low') && (
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <Label>Embedded Image Quality</Label>
+                        <Label>Kualitas Gambar Tertanam</Label>
                         <span className="font-mono text-xs font-semibold tabular-nums">
                           {pdfImageQuality}%
                         </span>
@@ -660,7 +663,7 @@ export const CompressPage: React.FC = () => {
 
                   {pdfMode === 'raster' && (
                     <div className="space-y-2">
-                      <Label htmlFor="pdf-dpi-select">Page Resolution (DPI)</Label>
+                      <Label htmlFor="pdf-dpi-select">Resolusi Halaman (DPI)</Label>
                       <Select
                         value={String(pdfDpi)}
                         onValueChange={(v) => setPdfDpi(Number(v))}
@@ -669,11 +672,11 @@ export const CompressPage: React.FC = () => {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="72">72 DPI (Screen / Smallest size)</SelectItem>
-                          <SelectItem value="96">96 DPI (Compact reading)</SelectItem>
-                          <SelectItem value="120">120 DPI (Balanced)</SelectItem>
-                          <SelectItem value="150">150 DPI (Sharp print/tablet)</SelectItem>
-                          <SelectItem value="200">200 DPI (High detail)</SelectItem>
+                          <SelectItem value="72">72 DPI (Layar / Ukuran terkecil)</SelectItem>
+                          <SelectItem value="96">96 DPI (Bacaan ringkas)</SelectItem>
+                          <SelectItem value="120">120 DPI (Seimbang)</SelectItem>
+                          <SelectItem value="150">150 DPI (Tajam untuk cetak/tablet)</SelectItem>
+                          <SelectItem value="200">200 DPI (Detail tinggi)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -682,10 +685,10 @@ export const CompressPage: React.FC = () => {
                   <div className="rounded-md border border-border bg-secondary/50 p-3 text-xs text-muted-foreground space-y-1">
                     <div className="flex items-center gap-1.5 font-medium text-foreground">
                       <Info className="h-3.5 w-3.5 text-primary shrink-0" />
-                      <span>About PDF Compression</span>
+                      <span>Tentang Kompresi PDF</span>
                     </div>
                     <p className="leading-relaxed">
-                      Non-raster mode strips unused objects, enables compressed object streams, and downsamples embedded JPEG images while keeping text selectable. Already-optimized text PDFs may not shrink further—FileForge always reports exact output sizes honestly.
+                      Mode non-raster menghapus objek tak terpakai, mengaktifkan object stream terkompresi, dan mengompres gambar JPEG tertanam sambil menjaga teks tetap bisa diseleksi. PDF teks yang sudah optimal mungkin tidak berkurang lagi—FileForge selalu menampilkan ukuran asli secara jujur.
                     </p>
                   </div>
                 </TabsContent>
@@ -699,8 +702,8 @@ export const CompressPage: React.FC = () => {
                 <Play className="h-4 w-4" />
                 <span>
                   {batchState === 'processing'
-                    ? 'Compressing...'
-                    : `Compress ${items.length > 0 ? items.length : ''} File${items.length === 1 ? '' : 's'}`}
+                    ? 'Mengompres...'
+                    : `Kompres ${items.length > 0 ? items.length : ''} File`}
                 </span>
               </Button>
 
@@ -712,7 +715,7 @@ export const CompressPage: React.FC = () => {
                   disabled={zipLoading}
                 >
                   <Archive className="h-4 w-4" />
-                  <span>Download All as ZIP ({completedItems.length})</span>
+                  <span>Unduh Semua sebagai ZIP ({completedItems.length})</span>
                 </Button>
               )}
             </CardContent>
@@ -733,7 +736,7 @@ export const CompressPage: React.FC = () => {
               <DialogHeader>
                 <DialogTitle className="truncate pr-6">{previewItem.file.name}</DialogTitle>
                 <DialogDescription>
-                  Visual comparison before and after local browser compression.
+                  Perbandingan visual sebelum dan sesudah kompresi lokal di browser.
                 </DialogDescription>
               </DialogHeader>
 
@@ -741,7 +744,7 @@ export const CompressPage: React.FC = () => {
                 {/* Before */}
                 <div className="space-y-2 rounded-lg border border-border p-3 bg-secondary/20">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-foreground">Original</span>
+                    <span className="font-semibold text-foreground">Asli</span>
                     <span className="font-mono text-muted-foreground tabular-nums">
                       {formatFileSize(previewItem.file.size)}
                       {previewItem.originalDimensions
@@ -753,7 +756,7 @@ export const CompressPage: React.FC = () => {
                     {previewItem.previewUrl && (
                       <img
                         src={previewItem.previewUrl}
-                        alt="Original preview"
+                        alt="Pratinjau asli"
                         className="max-h-full max-w-full object-contain"
                       />
                     )}
@@ -763,7 +766,7 @@ export const CompressPage: React.FC = () => {
                 {/* After */}
                 <div className="space-y-2 rounded-lg border border-border p-3 bg-secondary/20">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-foreground">Compressed Output</span>
+                    <span className="font-semibold text-foreground">Hasil Kompresi</span>
                     {typeof previewItem.outputSize === 'number' ? (
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono text-foreground font-medium tabular-nums">
@@ -778,24 +781,24 @@ export const CompressPage: React.FC = () => {
                           </Badge>
                         ) : (
                           <Badge variant="warning" className="text-[10px]">
-                            Already optimal
+                            Sudah optimal
                           </Badge>
                         )}
                       </div>
                     ) : (
-                      <span className="text-muted-foreground">Not compressed yet</span>
+                      <span className="text-muted-foreground">Belum dikompres</span>
                     )}
                   </div>
                   <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded border border-border bg-card">
                     {previewItem.compressedPreviewUrl ? (
                       <img
                         src={previewItem.compressedPreviewUrl}
-                        alt="Compressed preview"
+                        alt="Pratinjau hasil kompresi"
                         className="max-h-full max-w-full object-contain"
                       />
                     ) : (
                       <p className="text-xs text-muted-foreground px-4 text-center">
-                        Click &ldquo;Compress&rdquo; to generate the optimized preview.
+                        Klik &ldquo;Kompres&rdquo; untuk menghasilkan pratinjau hasil optimasi.
                       </p>
                     )}
                   </div>
@@ -807,7 +810,7 @@ export const CompressPage: React.FC = () => {
                   <DownloadButton
                     blob={previewItem.outputBlob}
                     filename={previewItem.outputFilename ?? previewItem.file.name}
-                    label="Download Compressed Image"
+                    label="Unduh Gambar Terkompresi"
                     showSize
                   />
                 </div>
@@ -820,9 +823,9 @@ export const CompressPage: React.FC = () => {
       <ConfirmationDialog
         open={clearConfirmOpen}
         onOpenChange={setClearConfirmOpen}
-        title="Clear all queued files?"
-        description="This will remove all uploaded files and their compressed outputs from the current workspace."
-        confirmLabel="Clear All"
+        title="Hapus semua file dalam antrean?"
+        description="Tindakan ini akan menghapus seluruh file yang diunggah beserta hasil kompresinya dari ruang kerja saat ini."
+        confirmLabel="Hapus Semua"
         onConfirm={clearAll}
       />
     </div>

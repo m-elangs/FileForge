@@ -153,18 +153,18 @@ export const FileCard: React.FC<FileCardProps> = ({
         {status === 'processing' && (
           <Badge variant="secondary" className="gap-1">
             <Loader2 className="h-3 w-3 animate-spin" />
-            Processing
+            Memproses
           </Badge>
         )}
 
         {status === 'done' && hasSavings && (
           <Badge variant="success" className="font-mono tabular-nums">
-            -{savingsPct}% saved
+            -{savingsPct}% hemat
           </Badge>
         )}
 
         {(status === 'optimal' || (status === 'done' && !hasSavings)) && (
-          <Badge variant="warning">Already optimal</Badge>
+          <Badge variant="warning">Sudah optimal</Badge>
         )}
 
         {reorderable && (onMoveUp || onMoveDown) && (
@@ -176,8 +176,8 @@ export const FileCard: React.FC<FileCardProps> = ({
               className="h-8 w-8"
               disabled={index === 0}
               onClick={onMoveUp}
-              title="Move up"
-              aria-label="Move up"
+              title="Naikkan urutan"
+              aria-label="Naikkan urutan"
             >
               <ArrowUp className="h-3.5 w-3.5" />
             </Button>
@@ -188,8 +188,8 @@ export const FileCard: React.FC<FileCardProps> = ({
               className="h-8 w-8"
               disabled={typeof index === 'number' && typeof totalCount === 'number' && index >= totalCount - 1}
               onClick={onMoveDown}
-              title="Move down"
-              aria-label="Move down"
+              title="Turunkan urutan"
+              aria-label="Turunkan urutan"
             >
               <ArrowDown className="h-3.5 w-3.5" />
             </Button>
@@ -202,10 +202,10 @@ export const FileCard: React.FC<FileCardProps> = ({
             variant="outline"
             size="sm"
             onClick={onPreview}
-            title="Preview"
+            title="Pratinjau"
           >
             <Eye className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Preview</span>
+            <span className="hidden md:inline">Pratinjau</span>
           </Button>
         )}
 
@@ -215,7 +215,7 @@ export const FileCard: React.FC<FileCardProps> = ({
             filename={outputFilename ?? name}
             size="sm"
             variant="outline"
-            label="Download"
+            label="Unduh"
           />
         )}
 
@@ -226,8 +226,8 @@ export const FileCard: React.FC<FileCardProps> = ({
             size="icon"
             className="h-8 w-8 text-muted-foreground hover:text-destructive"
             onClick={onRemove}
-            title="Remove file"
-            aria-label={`Remove ${name}`}
+            title="Hapus file"
+            aria-label={`Hapus ${name}`}
           >
             <Trash2 className="h-4 w-4" />
           </Button>

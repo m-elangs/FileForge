@@ -12,7 +12,7 @@ export async function mergePdfFiles(
   onProgress?: (percent: number, currentFile?: string) => void
 ): Promise<MergePdfResult> {
   if (files.length === 0) {
-    throw new Error('Please upload at least one PDF document to merge.')
+    throw new Error('Harap unggah minimal satu dokumen PDF untuk digabungkan.')
   }
 
   const mergedPdf = await PDFDocument.create()
@@ -26,7 +26,7 @@ export async function mergePdfFiles(
     try {
       bytes = await file.arrayBuffer()
     } catch {
-      throw new Error(`Unable to read "${file.name}" from disk.`)
+      throw new Error(`Tidak dapat membaca "${file.name}" dari perangkat.`)
     }
 
     let donorPdf: PDFDocument
@@ -44,7 +44,7 @@ export async function mergePdfFiles(
     }
   }
 
-  onProgress?.(92, 'Finalizing merged document...')
+  onProgress?.(92, 'Menyelesaikan dokumen gabungan...')
   mergedPdf.setProducer('FileForge')
   mergedPdf.setCreator('FileForge')
 

@@ -15,7 +15,7 @@ export interface FileListProps {
 
 export const FileList: React.FC<FileListProps> = ({
   count,
-  title = 'Uploaded Files',
+  title = 'Daftar File',
   subtitle,
   onClearAll,
   headerActions,
@@ -48,7 +48,7 @@ export const FileList: React.FC<FileListProps> = ({
               className="text-muted-foreground hover:text-destructive"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>Clear All</span>
+              <span>Hapus Semua</span>
             </Button>
           )}
         </div>

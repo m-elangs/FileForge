@@ -21,8 +21,8 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({
   accept,
   acceptedExtensions,
   multiple = true,
-  title = 'Drop files here or click to browse',
-  description = 'Process documents locally in your browser with zero uploads.',
+  title = 'Tarik & lepas file di sini atau klik untuk memilih',
+  description = 'Proses dokumen secara lokal di browser Anda tanpa upload ke server.',
   helperText,
   disabled = false,
   compact = false,
@@ -56,7 +56,7 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({
 
         if (rejected.length > 0 && onValidationError) {
           onValidationError(
-            `Unsupported format (${rejected.join(', ')}). Allowed formats: ${normalizedAllowed
+            `Format tidak didukung (${rejected.join(', ')}). Format yang diizinkan: ${normalizedAllowed
               .map((e) => e.toUpperCase())
               .join(', ')}.`
           )
@@ -168,7 +168,7 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({
             }}
             disabled={disabled}
           >
-            Select {multiple ? 'Files' : 'File'}
+            Pilih {multiple ? 'File' : 'File'}
           </Button>
         </div>
       )}

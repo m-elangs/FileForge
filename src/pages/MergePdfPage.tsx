@@ -131,21 +131,21 @@ export const MergePdfPage: React.FC = () => {
     const invalidDocs = docs.filter((d) => d.status === 'error')
     if (invalidDocs.length > 0) {
       setErrorBanner(
-        `Please remove invalid or password-protected PDF files (${invalidDocs
+        `Harap hapus file PDF yang rusak atau dilindungi kata sandi (${invalidDocs
           .map((d) => d.file.name)
-          .join(', ')}) before merging.`
+          .join(', ')}) sebelum menggabungkan.`
       )
       return
     }
 
     if (docs.length < 2) {
-      setErrorBanner('Please upload at least 2 PDF documents to merge.')
+      setErrorBanner('Unggah minimal 2 dokumen PDF untuk digabungkan.')
       return
     }
 
     setMergeState('processing')
     setMergeProgress(5)
-    setMergeMessage('Starting PDF merge...')
+    setMergeMessage('Memulai penggabungan PDF...')
 
     try {
       const result = await mergePdfFiles(
@@ -153,7 +153,7 @@ export const MergePdfPage: React.FC = () => {
         (pct, currentFile) => {
           setMergeProgress(pct)
           if (currentFile) {
-            setMergeMessage(`Processing: ${currentFile}`)
+            setMergeMessage(`Memproses: ${currentFile}`)
           }
         }
       )
@@ -164,10 +164,10 @@ export const MergePdfPage: React.FC = () => {
       })
       setMergeState('success')
       setMergeMessage(
-        `Merged ${docs.length} documents (${result.totalPages} total pages) into ${EXPORT_FILENAME}.`
+        `Berhasil menggabungkan ${docs.length} dokumen (${result.totalPages} total halaman) menjadi ${EXPORT_FILENAME}.`
       )
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unable to merge PDF documents.'
+      const msg = err instanceof Error ? err.message : 'Tidak dapat menggabungkan dokumen PDF.'
       setMergeState('error')
       setMergeMessage(msg)
     }
@@ -185,13 +185,13 @@ export const MergePdfPage: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary">
             <Combine className="h-3.5 w-3.5" />
-            <span>Document Merger</span>
+            <span>Penggabung Dokumen</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Merge PDF Documents
+            Gabung Dokumen PDF
           </h1>
           <p className="text-sm text-muted-foreground">
-            Combine multiple PDFs in your exact desired order while preserving page dimensions and orientation.
+            Gabungkan beberapa PDF sesuai urutan yang Anda inginkan sambil menjaga dimensi dan orientasi halaman.
           </p>
         </div>
 
@@ -199,7 +199,7 @@ export const MergePdfPage: React.FC = () => {
           <DownloadButton
             blob={mergedOutput.blob}
             filename={EXPORT_FILENAME}
-            label="Download Merged PDF"
+            label="Unduh PDF Gabungan"
             showSize
           />
         )}
@@ -207,7 +207,7 @@ export const MergePdfPage: React.FC = () => {
 
       {errorBanner && (
         <ErrorState
-          title="Cannot Merge Documents"
+          title="Tidak Dapat Menggabungkan Dokumen"
           message={errorBanner}
           onDismiss={() => setErrorBanner(null)}
         />
@@ -223,11 +223,11 @@ export const MergePdfPage: React.FC = () => {
             compact={docs.length > 0}
             title={
               docs.length > 0
-                ? 'Add more PDF files to the merge queue'
-                : 'Drop PDF files here or click to select'
+                ? 'Tambah file PDF ke antrean penggabungan'
+                : 'Tarik & lepas file PDF di sini atau klik untuk memilih'
             }
-            description="Upload two or more PDF documents and drag cards to arrange their order."
-            helperText="SUPPORTED FORMAT: PDF"
+            description="Unggah dua atau lebih dokumen PDF lalu geser kartu untuk mengatur urutannya."
+            helperText="FORMAT DIDUKUNG: PDF"
             onValidationError={(msg) => setErrorBanner(msg)}
           />
 
@@ -240,14 +240,14 @@ export const MergePdfPage: React.FC = () => {
           {docs.length === 0 ? (
             <EmptyState
               icon={Combine}
-              title="No PDF documents uploaded"
-              description="Add two or more PDF files above. You can reorder them freely using drag-and-drop before merging."
+              title="Belum ada dokumen PDF diunggah"
+              description="Tambahkan dua atau lebih file PDF di atas. Anda dapat mengatur urutannya secara bebas dengan drag-and-drop sebelum menggabungkan."
             />
           ) : (
             <FileList
               count={docs.length}
-              title="Document Sequence"
-              subtitle="Drag and drop items or use arrow buttons to set page merge order."
+              title="Urutan Dokumen"
+              subtitle="Tarik & lepas item atau gunakan tombol panah untuk menentukan urutan penggabungan."
               onClearAll={() => setClearOpen(true)}
             >
               {docs.map((doc, index) => (
@@ -262,8 +262,8 @@ export const MergePdfPage: React.FC = () => {
                   fileType="pdf"
                   metaText={
                     doc.pageCount !== undefined
-                      ? `${doc.pageCount} page${doc.pageCount === 1 ? '' : 's'}`
-                      : 'Inspecting...'
+                      ? `${doc.pageCount} halaman`
+                      : 'Memeriksa...'
                   }
                   status={doc.status}
                   errorMessage={doc.errorMessage}
@@ -297,30 +297,30 @@ export const MergePdfPage: React.FC = () => {
         <div className="lg:col-span-4 space-y-5">
           <Card>
             <CardHeader className="pb-4">
-              <CardTitle className="text-base">Merge Summary</CardTitle>
+              <CardTitle className="text-base">Ringkasan Penggabungan</CardTitle>
               <CardDescription>
-                Review combined page count and export your final document.
+                Tinjau total halaman gabungan dan ekspor dokumen akhir Anda.
               </CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-4">
               <div className="rounded-md border border-border bg-secondary/40 p-3.5 space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Valid Documents</span>
+                  <span className="text-muted-foreground">Dokumen Valid</span>
                   <span className="font-mono font-medium tabular-nums">{validDocs.length}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Total Pages</span>
+                  <span className="text-muted-foreground">Total Halaman</span>
                   <span className="font-mono font-medium tabular-nums">{totalPagesCount}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Combined Input Size</span>
+                  <span className="text-muted-foreground">Total Ukuran Input</span>
                   <span className="font-mono font-medium tabular-nums">
                     {formatFileSize(totalInputBytes)}
                   </span>
                 </div>
                 <div className="pt-1 border-t border-border flex justify-between text-xs">
-                  <span className="text-muted-foreground">Output Filename</span>
+                  <span className="text-muted-foreground">Nama File Output</span>
                   <span className="font-mono text-foreground truncate max-w-[175px]" title={EXPORT_FILENAME}>
                     {EXPORT_FILENAME}
                   </span>
@@ -338,7 +338,7 @@ export const MergePdfPage: React.FC = () => {
               >
                 <Combine className="h-4 w-4" />
                 <span>
-                  {mergeState === 'processing' ? 'Merging PDFs...' : 'Merge All Documents'}
+                  {mergeState === 'processing' ? 'Menggabungkan PDF...' : 'Gabungkan Semua Dokumen'}
                 </span>
               </Button>
 
@@ -349,7 +349,7 @@ export const MergePdfPage: React.FC = () => {
                     filename={EXPORT_FILENAME}
                     variant="outline"
                     className="w-full border-emerald-300 bg-emerald-50/60 text-emerald-900 hover:bg-emerald-100/70"
-                    label={`Download (${formatFileSize(mergedOutput.blob.size)})`}
+                    label={`Unduh (${formatFileSize(mergedOutput.blob.size)})`}
                   />
                 </div>
               )}
@@ -357,7 +357,7 @@ export const MergePdfPage: React.FC = () => {
               <div className="rounded-md border border-border bg-card p-3 text-xs text-muted-foreground flex items-start gap-2">
                 <Info className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  Original page dimensions, portrait/landscape orientation, vector graphics, and selectable text are preserved across all merged documents.
+                  Dimensi halaman asli, orientasi portrait/landscape, grafis vector, serta teks yang dapat diseleksi tetap dipertahankan di seluruh dokumen gabungan.
                 </p>
               </div>
             </CardContent>
@@ -377,7 +377,7 @@ export const MergePdfPage: React.FC = () => {
             <>
               <DialogHeader>
                 <DialogTitle className="truncate pr-6">{previewDoc.file.name}</DialogTitle>
-                <DialogDescription>Document cover preview & metadata</DialogDescription>
+                <DialogDescription>Pratinjau sampul & metadata dokumen</DialogDescription>
               </DialogHeader>
 
               <div className="space-y-4">
@@ -395,19 +395,19 @@ export const MergePdfPage: React.FC = () => {
 
                 <div className="grid grid-cols-3 gap-2 rounded-md border border-border bg-secondary/30 p-3 text-xs">
                   <div>
-                    <p className="text-muted-foreground">File Size</p>
+                    <p className="text-muted-foreground">Ukuran File</p>
                     <p className="mt-0.5 font-mono font-semibold">
                       {formatFileSize(previewDoc.file.size)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground">Pages</p>
+                    <p className="text-muted-foreground">Halaman</p>
                     <p className="mt-0.5 font-mono font-semibold">
                       {previewDoc.pageCount ?? '—'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground">Page 1 Size</p>
+                    <p className="text-muted-foreground">Ukuran Hal. 1</p>
                     <p className="mt-0.5 font-mono font-semibold">
                       {previewDoc.dimensions
                         ? `${previewDoc.dimensions.width}×${previewDoc.dimensions.height} pt`
@@ -424,9 +424,9 @@ export const MergePdfPage: React.FC = () => {
       <ConfirmationDialog
         open={clearOpen}
         onOpenChange={setClearOpen}
-        title="Clear all PDF documents?"
-        description="This will remove all uploaded PDFs from the merge queue."
-        confirmLabel="Clear Queue"
+        title="Hapus semua dokumen PDF?"
+        description="Tindakan ini akan menghapus seluruh PDF yang diunggah dari antrean penggabungan."
+        confirmLabel="Hapus Antrean"
         onConfirm={clearAll}
       />
     </div>

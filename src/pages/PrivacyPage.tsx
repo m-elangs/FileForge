@@ -8,13 +8,13 @@ export const PrivacyPage: React.FC = () => {
       <div className="space-y-3 border-b border-border pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-700">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <span>Privacy Policy</span>
+          <span>Kebijakan Privasi</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Privacy by Architecture, Not Just Policy.
+          Privasi Berdasarkan Arsitektur, Bukan Sekadar Janji.
         </h1>
         <p className="text-base text-muted-foreground leading-relaxed">
-          Effective Date: January 1, 2026 · Last Reviewed: {new Date().getFullYear()}
+          Berlaku sejak: 1 Januari 2026 · Terakhir ditinjau: {new Date().getFullYear()}
         </p>
       </div>
 
@@ -22,68 +22,68 @@ export const PrivacyPage: React.FC = () => {
         <Card>
           <CardHeader className="pb-2">
             <ServerOff className="h-5 w-5 text-emerald-600 mb-1" />
-            <CardTitle className="text-sm">Zero File Uploads</CardTitle>
+            <CardTitle className="text-sm">Nol Upload File</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground leading-relaxed">
-            Your PDFs and images are never transmitted to any backend server, API, or cloud bucket.
+            PDF dan gambar Anda tidak pernah dikirim ke server backend, API, atau penyimpanan cloud mana pun.
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
             <EyeOff className="h-5 w-5 text-emerald-600 mb-1" />
-            <CardTitle className="text-sm">Zero Tracking or Analytics</CardTitle>
+            <CardTitle className="text-sm">Tanpa Pelacakan & Analitik</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground leading-relaxed">
-            We do not collect filenames, document contents, behavioral telemetry, or advertising cookies.
+            Kami tidak mengumpulkan nama file, isi dokumen, telemetri perilaku, atau cookie iklan.
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
             <Lock className="h-5 w-5 text-emerald-600 mb-1" />
-            <CardTitle className="text-sm">Volatile RAM Lifecycle</CardTitle>
+            <CardTitle className="text-sm">Siklus Memori RAM Sementara</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground leading-relaxed">
-            Files exist only in temporary browser memory and are cleared immediately when you close the tab.
+            File hanya berada di memori browser sementara dan langsung terhapus saat Anda menutup tab.
           </CardContent>
         </Card>
       </div>
 
       <div className="space-y-6 text-sm sm:text-base text-foreground/90 leading-relaxed">
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-foreground">1. How FileForge Processes Your Files</h2>
+          <h2 className="text-lg font-semibold text-foreground">1. Bagaimana FileForge Memproses File Anda</h2>
           <p className="text-muted-foreground">
-            FileForge is a purely static client-side web application. When you drag and drop or select a file, your browser reads the file locally using standard HTML5 <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">File</code> and <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">ArrayBuffer</code> APIs. Compression, PDF merging, page organization, thumbnail rendering, and ZIP packaging run inside your own device’s CPU and RAM.
+            FileForge adalah aplikasi web statis yang berjalan sepenuhnya di sisi klien (client-side). Saat Anda memilih atau menarik file, browser membacanya secara lokal menggunakan HTML5 <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">File</code> dan <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">ArrayBuffer</code> API. Kompresi, penggabungan PDF, pengaturan halaman, pembuatan thumbnail, dan pengemasan ZIP berjalan di CPU dan RAM perangkat Anda sendiri.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-foreground">2. Personal Information & Accounts</h2>
+          <h2 className="text-lg font-semibold text-foreground">2. Informasi Pribadi & Akun</h2>
           <p className="text-muted-foreground">
-            FileForge does not implement user accounts, sign-ups, login forms, databases, or payment processors. We cannot sell, share, or leak your personal data or documents because we never receive or store them in the first place.
+            FileForge tidak memiliki sistem akun, pendaftaran, form login, database, ataupun pemroses pembayaran. Kami tidak dapat menjual, membagikan, atau membocorkan dokumen Anda karena kami tidak pernah menerima maupun menyimpannya.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-foreground">3. Cookies & Local Storage</h2>
+          <h2 className="text-lg font-semibold text-foreground">3. Cookie & Penyimpanan Lokal</h2>
           <p className="text-muted-foreground">
-            FileForge does not set third-party tracking cookies or persist your uploaded documents in <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">localStorage</code> or <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">IndexedDB</code>. Exported files are written to your device only when you explicitly click a Download button.
+            FileForge tidak memasang cookie pelacakan pihak ketiga atau menyimpan dokumen yang Anda unggah ke dalam <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">localStorage</code> maupun <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">IndexedDB</code>. File hasil hanya disimpan ke perangkat Anda saat Anda mengklik tombol Unduh.
           </p>
         </section>
 
         <section className="rounded-lg border border-border bg-card p-6 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-foreground">
             <Terminal className="h-4 w-4 text-primary" />
-            <h2>How to Verify This Yourself</h2>
+            <h2>Cara Memverifikasi Sendiri</h2>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            You never have to take our word on trust alone:
+            Anda dapat membuktikan klaim ini secara langsung kapan saja:
           </p>
           <ol className="list-decimal list-inside space-y-1.5 text-sm text-muted-foreground pt-1">
-            <li>Open your browser’s Developer Tools and switch to the <strong>Network</strong> tab.</li>
-            <li>Upload, compress, merge, organize, or split any file in FileForge.</li>
-            <li>Observe that <strong>zero network requests</strong> are sent during file processing—or turn off Wi-Fi completely after loading the app and verify every feature still works.</li>
+            <li>Buka Developer Tools di browser Anda lalu pilih tab <strong>Network</strong>.</li>
+            <li>Unggah, kompres, gabungkan, atur halaman, atau pisahkan file apa pun di FileForge.</li>
+            <li>Perhatikan bahwa <strong>tidak ada permintaan jaringan (network request)</strong> yang dikirim saat pemrosesan file—atau matikan Wi-Fi setelah halaman dimuat dan pastikan semua fitur tetap bekerja.</li>
           </ol>
         </section>
       </div>

@@ -165,10 +165,10 @@ export async function compressImageFile(
   const formatChanged = options.outputFormat !== 'original' && targetMime !== file.type
   const isSmaller = finalBlob.size < file.size
 
-  let methodNote = `${outExt.toUpperCase()} · ${targetW}×${targetH}px · Quality ${Math.round(quality * 100)}%`
+  let methodNote = `${outExt.toUpperCase()} · ${targetW}×${targetH}px · Kualitas ${Math.round(quality * 100)}%`
   if (!isSmaller && !dimensionsChanged && !formatChanged) {
     methodNote =
-      'Output was not smaller than original; this image is already tightly compressed at these settings.'
+      'Hasil output tidak lebih kecil dari file asli; gambar ini sudah terkompresi optimal pada pengaturan ini.'
   }
 
   return {
@@ -292,8 +292,8 @@ export async function compressPdfFile(
         outputFilename,
         isSmaller,
         methodNote: isSmaller
-          ? `Rasterized at ${dpi} DPI (${options.imageQuality}% JPEG quality)`
-          : `Rasterized output (${dpi} DPI) is larger than the vector/text original. Use non-raster mode or keep the original file.`,
+          ? `Dirasterisasi pada ${dpi} DPI (kualitas JPEG ${options.imageQuality}%)`
+          : `Output raster (${dpi} DPI) lebih besar daripada file asli vector/teks. Gunakan mode non-raster atau pertahankan file asli.`,
       }
     } finally {
       await pdfJsDoc.destroy()
@@ -380,14 +380,12 @@ export async function compressPdfFile(
 
   let methodNote =
     optimizedImageCount > 0
-      ? `Text & vectors preserved · Downsampled ${optimizedImageCount} embedded JPEG image${
-          optimizedImageCount > 1 ? 's' : ''
-        } + object stream compression`
-      : 'Text & vectors preserved · Structural & object-stream optimization'
+      ? `Teks & vektor terjaga · Mengoptimalkan ${optimizedImageCount} gambar JPEG tertanam + kompresi object stream`
+      : 'Teks & vektor terjaga · Optimasi struktur & object stream'
 
   if (!isSmaller) {
     methodNote =
-      'This PDF is already tightly compressed (text/vector or Flate streams). Non-raster optimization cannot shrink it further.'
+      'PDF ini sudah terkompresi optimal (aliran teks/vektor atau Flate). Optimasi non-raster tidak dapat memperkecil ukurannya lagi.'
   }
 
   return {

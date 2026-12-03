@@ -14,10 +14,10 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
 const navItems = [
-  { to: '/compress', label: 'Compress', icon: Minimize2 },
-  { to: '/merge-pdf', label: 'Merge PDF', icon: Combine },
-  { to: '/organize-pdf', label: 'Organize PDF', icon: LayoutGrid },
-  { to: '/split-pdf', label: 'Split PDF', icon: Scissors },
+  { to: '/compress', label: 'Kompres', icon: Minimize2 },
+  { to: '/merge-pdf', label: 'Gabung PDF', icon: Combine },
+  { to: '/organize-pdf', label: 'Atur Halaman', icon: LayoutGrid },
+  { to: '/split-pdf', label: 'Pisah PDF', icon: Scissors },
 ]
 
 export const Navbar: React.FC = () => {
@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
               )
             }
           >
-            About
+            Tentang
           </NavLink>
           <NavLink
             to="/privacy"
@@ -84,7 +84,7 @@ export const Navbar: React.FC = () => {
             }
           >
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            <span>100% Local & Private</span>
+            <span>100% Lokal & Privat</span>
           </NavLink>
         </div>
 
@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
             variant="ghost"
             size="icon"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -131,19 +131,19 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileOpen(false)}
                   className="text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
-                  About Us
+                  Tentang Kami
                 </Link>
                 <Link
                   to="/privacy"
                   onClick={() => setMobileOpen(false)}
                   className="text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
-                  Privacy Policy
+                  Kebijakan Privasi
                 </Link>
               </div>
               <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Local Only
+                Lokal Saja
               </span>
             </div>
           </div>

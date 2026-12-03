@@ -55,7 +55,7 @@ export const OrganizePdfPage: React.FC = () => {
     const token = ++loadTokenRef.current
     setErrorMsg(null)
     setStatusState('processing')
-    setStatusMessage(`Loading "${file.name}"...`)
+    setStatusMessage(`Memuat "${file.name}"...`)
     setStatusProgress(5)
 
     try {
@@ -95,7 +95,7 @@ export const OrganizePdfPage: React.FC = () => {
         }
         setThumbnails((prev) => ({ ...prev, [p - 1]: dataUrl }))
         setStatusProgress(Math.round((p / numPages) * 100))
-        setStatusMessage(`Rendering page thumbnails (${p} of ${numPages})...`)
+        setStatusMessage(`Merender thumbnail halaman (${p} dari ${numPages})...`)
       }
 
       await pdfDoc.destroy()
@@ -189,7 +189,7 @@ export const OrganizePdfPage: React.FC = () => {
   const deleteByIds = (targetIds: Set<string>) => {
     if (targetIds.size === 0) return
     if (targetIds.size >= pages.length) {
-      setErrorMsg('Cannot delete all pages. A PDF document must contain at least one page.')
+      setErrorMsg('Tidak dapat menghapus semua halaman. Dokumen PDF harus memiliki minimal satu halaman.')
       return
     }
     setErrorMsg(null)
@@ -242,7 +242,7 @@ export const OrganizePdfPage: React.FC = () => {
       : pages
 
     if (targetSpecs.length === 0) {
-      setErrorMsg('Please select at least one page to extract.')
+      setErrorMsg('Pilih minimal satu halaman untuk diekstrak.')
       return
     }
 
@@ -251,8 +251,8 @@ export const OrganizePdfPage: React.FC = () => {
     setStatusProgress(10)
     setStatusMessage(
       onlySelected
-        ? `Extracting ${targetSpecs.length} selected page${targetSpecs.length > 1 ? 's' : ''}...`
-        : 'Building modified PDF document...'
+        ? `Mengekstrak ${targetSpecs.length} halaman terpilih...`
+        : 'Menyusun dokumen PDF yang dimodifikasi...'
     )
 
     try {
@@ -268,11 +268,11 @@ export const OrganizePdfPage: React.FC = () => {
       setStatusState('success')
       setStatusMessage(
         onlySelected
-          ? `Extracted ${targetSpecs.length} page${targetSpecs.length === 1 ? '' : 's'} into "${outName}".`
-          : `Downloaded organized PDF "${outName}" (${targetSpecs.length} pages).`
+          ? `Berhasil mengekstrak ${targetSpecs.length} halaman ke "${outName}".`
+          : `Berhasil mengunduh PDF yang diatur "${outName}" (${targetSpecs.length} halaman).`
       )
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Failed to build PDF.'
+      const msg = err instanceof Error ? err.message : 'Gagal membuat PDF.'
       setStatusState('error')
       setStatusMessage(msg)
     }
@@ -285,13 +285,13 @@ export const OrganizePdfPage: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary">
             <LayoutGrid className="h-3.5 w-3.5" />
-            <span>Visual Page Organizer</span>
+            <span>Pengatur Halaman Visual</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Organize PDF Pages
+            Atur Halaman PDF
           </h1>
           <p className="text-sm text-muted-foreground">
-            Reorder pages via drag-and-drop, rotate, duplicate, delete, or extract selected pages visually.
+            Atur ulang urutan halaman via drag-and-drop, putar, duplikat, hapus, atau ekstrak halaman pilihan secara visual.
           </p>
         </div>
 
@@ -302,7 +302,7 @@ export const OrganizePdfPage: React.FC = () => {
                 {sourceFile.name}
               </p>
               <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                {formatFileSize(sourceFile.size)} · {pages.length} page{pages.length === 1 ? '' : 's'}
+                {formatFileSize(sourceFile.size)} · {pages.length} halaman
               </p>
             </div>
             <Button
@@ -317,7 +317,7 @@ export const OrganizePdfPage: React.FC = () => {
               }}
             >
               <FolderSync className="h-3.5 w-3.5" />
-              <span>Change PDF</span>
+              <span>Ganti PDF</span>
             </Button>
           </div>
         )}
@@ -325,7 +325,7 @@ export const OrganizePdfPage: React.FC = () => {
 
       {errorMsg && (
         <ErrorState
-          title="Page Organizer Notice"
+          title="Info Pengatur Halaman"
           message={errorMsg}
           onDismiss={() => setErrorMsg(null)}
         />
@@ -346,9 +346,9 @@ export const OrganizePdfPage: React.FC = () => {
             accept=".pdf,application/pdf"
             acceptedExtensions={['pdf']}
             multiple={false}
-            title="Drop a PDF file here to inspect and organize its pages"
-            description="Renders interactive thumbnails for every page directly in your browser."
-            helperText="SINGLE PDF UPLOAD · DRAG TO REORDER · SHIFT+CLICK TO MULTI-SELECT"
+            title="Tarik & lepas file PDF di sini untuk mengatur halamannya"
+            description="Menampilkan thumbnail interaktif untuk setiap halaman langsung di browser Anda."
+            helperText="UNGGAH 1 PDF · GESER UNTUK MENGURUTKAN · SHIFT+KLIK UNTUK PILIH BANYAK"
             onValidationError={(msg) => setErrorMsg(msg)}
           />
         </div>
@@ -366,7 +366,7 @@ export const OrganizePdfPage: React.FC = () => {
             onExtractSelected={() => handleExportDocument(true)}
             onReset={() => setResetConfirmOpen(true)}
             onExport={() => handleExportDocument(false)}
-            exportLabel="Download Modified PDF"
+            exportLabel="Unduh PDF Hasil Edit"
             isProcessing={statusState === 'processing'}
             hasChanges={hasChanges}
           />
@@ -374,15 +374,15 @@ export const OrganizePdfPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground px-1">
             <span className="inline-flex items-center gap-1.5">
               <FileSpreadsheet className="h-3.5 w-3.5" />
-              Tip: Drag any page card to reorder. Click to select, or hold{' '}
+              Tips: Geser kartu halaman untuk mengubah urutan. Klik untuk memilih, atau tahan{' '}
               <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-foreground">
                 Shift
               </kbd>{' '}
-              to select a range.
+              untuk memilih rentang halaman.
             </span>
             {hasChanges && (
               <span className="font-medium text-primary">
-                Unsaved page modifications active
+                Ada perubahan halaman yang belum diunduh
               </span>
             )}
           </div>
@@ -397,7 +397,7 @@ export const OrganizePdfPage: React.FC = () => {
                 thumbnailUrl={thumbnails[page.originalPageIndex]}
                 rotation={page.rotationDelta}
                 selected={selectedIds.has(page.id)}
-                badgeLabel={page.isDuplicate ? 'Copy' : undefined}
+                badgeLabel={page.isDuplicate ? 'Salinan' : undefined}
                 draggable
                 isDragging={dragIdx === index}
                 isDragOver={dragOverIdx === index && dragIdx !== index}
@@ -432,18 +432,18 @@ export const OrganizePdfPage: React.FC = () => {
       <ConfirmationDialog
         open={resetConfirmOpen}
         onOpenChange={setResetConfirmOpen}
-        title="Reset all page changes?"
-        description="This will restore the original page sequence, remove duplicated pages, bring back deleted pages, and reset all rotations."
-        confirmLabel="Reset Document"
+        title="Reset semua perubahan halaman?"
+        description="Tindakan ini akan mengembalikan urutan halaman asli, menghapus halaman duplikat, mengembalikan halaman yang dihapus, dan mereset rotasi."
+        confirmLabel="Reset Dokumen"
         onConfirm={resetPages}
       />
 
       <ConfirmationDialog
         open={replaceConfirmOpen}
         onOpenChange={setReplaceConfirmOpen}
-        title="Close current PDF?"
-        description="You have unsaved page modifications. Closing this file will discard your current arrangement."
-        confirmLabel="Close PDF"
+        title="Tutup PDF saat ini?"
+        description="Anda memiliki perubahan halaman yang belum disimpan. Menutup file ini akan membatalkan susunan saat ini."
+        confirmLabel="Tutup PDF"
         onConfirm={closeDocument}
       />
     </div>

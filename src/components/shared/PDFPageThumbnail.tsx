@@ -123,7 +123,7 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
         ) : (
           <div className="flex flex-col items-center gap-1.5 text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
-            <span className="text-[11px]">Rendering...</span>
+            <span className="text-[11px]">Merender...</span>
           </div>
         )}
       </div>
@@ -132,8 +132,8 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
       <div className="mt-2 flex items-center justify-between gap-1 min-h-[26px]">
         <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
           {originalPageNumber !== displayNumber
-            ? `Orig. #${originalPageNumber}`
-            : `Page ${displayNumber}`}
+            ? `Asli #${originalPageNumber}`
+            : `Hal. ${displayNumber}`}
         </span>
 
         {showActions && (
@@ -146,8 +146,8 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
                 type="button"
                 onClick={() => onRotateLeft(id)}
                 className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
-                title="Rotate Counterclockwise (-90°)"
-                aria-label={`Rotate page ${displayNumber} left`}
+                title="Putar Berlawanan Jarum Jam (-90°)"
+                aria-label={`Putar halaman ${displayNumber} ke kiri`}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
@@ -157,8 +157,8 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
                 type="button"
                 onClick={() => onRotateRight(id)}
                 className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
-                title="Rotate Clockwise (+90°)"
-                aria-label={`Rotate page ${displayNumber} right`}
+                title="Putar Searah Jarum Jam (+90°)"
+                aria-label={`Putar halaman ${displayNumber} ke kanan`}
               >
                 <RotateCw className="h-3.5 w-3.5" />
               </button>
@@ -168,8 +168,8 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
                 type="button"
                 onClick={() => onDuplicate(id)}
                 className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
-                title="Duplicate Page"
-                aria-label={`Duplicate page ${displayNumber}`}
+                title="Duplikat Halaman"
+                aria-label={`Duplikat halaman ${displayNumber}`}
               >
                 <Copy className="h-3.5 w-3.5" />
               </button>
@@ -179,8 +179,8 @@ export const PDFPageThumbnail: React.FC<PDFPageThumbnailProps> = ({
                 type="button"
                 onClick={() => onDelete(id)}
                 className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                title="Delete Page"
-                aria-label={`Delete page ${displayNumber}`}
+                title="Hapus Halaman"
+                aria-label={`Hapus halaman ${displayNumber}`}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

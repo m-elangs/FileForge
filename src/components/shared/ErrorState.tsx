@@ -12,7 +12,7 @@ export interface ErrorStateProps {
 }
 
 export const ErrorState: React.FC<ErrorStateProps> = ({
-  title = 'Unable to process file',
+  title = 'Gagal memproses file',
   message,
   onDismiss,
   onRetry,
@@ -39,7 +39,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
               onClick={onRetry}
               className="mt-2 h-7 border-destructive/30 text-xs text-destructive hover:bg-destructive/10"
             >
-              Try Again
+              Coba Lagi
             </Button>
           )}
         </div>
@@ -49,7 +49,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           type="button"
           onClick={onDismiss}
           className="rounded p-1 text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
-          aria-label="Dismiss error"
+          aria-label="Tutup pesan error"
         >
           <X className="h-4 w-4" />
         </button>

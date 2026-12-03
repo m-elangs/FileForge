@@ -19,7 +19,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
   href,
   icon: Icon,
   formats,
-  ctaLabel = 'Open Tool',
+  ctaLabel = 'Buka Alat',
 }) => {
   return (
     <Card className="group relative flex flex-col justify-between transition-all duration-200 hover:border-foreground/30 hover:-translate-y-0.5">

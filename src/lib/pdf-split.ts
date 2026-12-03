@@ -18,7 +18,7 @@ export interface SplitPdfOutputItem {
 export function parsePageRanges(input: string, maxPage: number): PageRangeSegment[] {
   const trimmed = input.trim()
   if (!trimmed) {
-    throw new Error('Please enter at least one page or page range (e.g., 1-3, 4-6, 8).')
+    throw new Error('Masukkan minimal satu halaman atau rentang halaman (contoh: 1-3, 4-6, 8).')
   }
 
   const parts = trimmed
@@ -27,7 +27,7 @@ export function parsePageRanges(input: string, maxPage: number): PageRangeSegmen
     .filter(Boolean)
 
   if (parts.length === 0) {
-    throw new Error('Please enter valid page numbers separated by commas.')
+    throw new Error('Masukkan nomor halaman yang valid dan pisahkan dengan koma.')
   }
 
   const segments: PageRangeSegment[] = []
@@ -36,40 +36,40 @@ export function parsePageRanges(input: string, maxPage: number): PageRangeSegmen
     if (part.includes('-')) {
       const bounds = part.split('-').map((s) => s.trim())
       if (bounds.length !== 2 || !bounds[0] || !bounds[1]) {
-        throw new Error(`Invalid range "${part}". Use format like "1-3".`)
+        throw new Error(`Rentang "${part}" tidak valid. Gunakan format seperti "1-3".`)
       }
       const start = Number(bounds[0])
       const end = Number(bounds[1])
       if (!Number.isInteger(start) || !Number.isInteger(end)) {
-        throw new Error(`Invalid page numbers in "${part}".`)
+        throw new Error(`Nomor halaman pada "${part}" tidak valid.`)
       }
       if (start < 1 || end < 1) {
-        throw new Error(`Page numbers must be 1 or greater ("${part}").`)
+        throw new Error(`Nomor halaman harus 1 atau lebih besar ("${part}").`)
       }
       if (start > maxPage || end > maxPage) {
-        throw new Error(`Range "${part}" exceeds total pages (${maxPage}).`)
+        throw new Error(`Rentang "${part}" melebihi total halaman (${maxPage}).`)
       }
       if (start > end) {
-        throw new Error(`Start page cannot be greater than end page in "${part}".`)
+        throw new Error(`Halaman awal tidak boleh lebih besar dari halaman akhir pada "${part}".`)
       }
       const pages: number[] = []
       for (let p = start; p <= end; p++) {
         pages.push(p)
       }
       segments.push({
-        label: start === end ? `Page ${start}` : `Pages ${start}–${end}`,
+        label: start === end ? `Halaman ${start}` : `Halaman ${start}–${end}`,
         pages,
       })
     } else {
       const pageNum = Number(part)
       if (!Number.isInteger(pageNum) || pageNum < 1) {
-        throw new Error(`Invalid page number "${part}".`)
+        throw new Error(`Nomor halaman "${part}" tidak valid.`)
       }
       if (pageNum > maxPage) {
-        throw new Error(`Page ${pageNum} exceeds total pages (${maxPage}).`)
+        throw new Error(`Halaman ${pageNum} melebihi total halaman (${maxPage}).`)
       }
       segments.push({
-        label: `Page ${pageNum}`,
+        label: `Halaman ${pageNum}`,
         pages: [pageNum],
       })
     }
@@ -124,7 +124,7 @@ export async function splitPdfBySegments(
       {
         id: 'combined-extract',
         filename: `${baseName}_extracted.pdf`,
-        label: `${combinedPages.length} extracted page${combinedPages.length === 1 ? '' : 's'}`,
+        label: `${combinedPages.length} halaman diekstrak`,
         pageCount: combinedPages.length,
         blob: new Blob([bytes], { type: 'application/pdf' }),
       },

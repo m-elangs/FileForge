@@ -58,7 +58,7 @@ export const SplitPdfPage: React.FC = () => {
     setErrorMsg(null)
     setOutputs([])
     setStatusState('processing')
-    setStatusMessage(`Inspecting "${file.name}"...`)
+    setStatusMessage(`Memeriksa "${file.name}"...`)
     setStatusProgress(5)
 
     try {
@@ -92,7 +92,7 @@ export const SplitPdfPage: React.FC = () => {
         }
         setThumbnails((prev) => ({ ...prev, [p]: url }))
         setStatusProgress(Math.round((p / total) * 100))
-        setStatusMessage(`Rendering page previews (${p} of ${total})...`)
+        setStatusMessage(`Merender pratinjau halaman (${p} dari ${total})...`)
       }
 
       await pdfDoc.destroy()
@@ -163,29 +163,29 @@ export const SplitPdfPage: React.FC = () => {
       } else if (splitMode === 'interval') {
         const step = Number(intervalCount)
         if (!Number.isInteger(step) || step < 1 || step > pageCount) {
-          throw new Error(`Interval must be a whole number between 1 and ${pageCount}.`)
+          throw new Error(`Interval harus berupa bilangan bulat antara 1 dan ${pageCount}.`)
         }
         segments = buildIntervalSegments(step, pageCount)
       } else if (splitMode === 'select') {
         const sorted = Array.from(selectedPages).sort((a, b) => a - b)
         if (sorted.length === 0) {
-          throw new Error('Click one or more page thumbnails on the left to select pages.')
+          throw new Error('Klik satu atau lebih thumbnail halaman di sebelah kiri untuk memilih halaman.')
         }
-        segments = sorted.map((p) => ({ label: `Page ${p}`, pages: [p] }))
+        segments = sorted.map((p) => ({ label: `Halaman ${p}`, pages: [p] }))
         mergeIntoOne = combineSelected
       } else {
         segments = buildIntervalSegments(1, pageCount)
       }
     } catch (validationErr) {
       setErrorMsg(
-        validationErr instanceof Error ? validationErr.message : 'Invalid split configuration.'
+        validationErr instanceof Error ? validationErr.message : 'Konfigurasi pemisahan tidak valid.'
       )
       return
     }
 
     setStatusState('processing')
     setStatusProgress(5)
-    setStatusMessage('Splitting PDF document...')
+    setStatusMessage('Memisahkan dokumen PDF...')
 
     try {
       const generated = await splitPdfBySegments(
@@ -198,11 +198,11 @@ export const SplitPdfPage: React.FC = () => {
       setOutputs(generated)
       setStatusState('success')
       setStatusMessage(
-        `Created ${generated.length} PDF file${generated.length === 1 ? '' : 's'}. Download individually below or as a single ZIP archive.`
+        `Berhasil membuat ${generated.length} file PDF. Unduh satu per satu di bawah atau sekaligus sebagai arsip ZIP.`
       )
     } catch (err) {
       setStatusState('error')
-      setStatusMessage(err instanceof Error ? err.message : 'Failed to split PDF.')
+      setStatusMessage(err instanceof Error ? err.message : 'Gagal memisahkan PDF.')
     }
   }
 
@@ -226,13 +226,13 @@ export const SplitPdfPage: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary">
             <Scissors className="h-3.5 w-3.5" />
-            <span>Document Splitter</span>
+            <span>Pemisah Dokumen</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Split PDF Document
+            Pisah Dokumen PDF
           </h1>
           <p className="text-sm text-muted-foreground">
-            Divide PDFs by custom page ranges, fixed intervals, or visual page selection.
+            Bagi PDF berdasarkan rentang halaman kustom, interval tetap, atau pilihan halaman secara visual.
           </p>
         </div>
 
@@ -243,12 +243,12 @@ export const SplitPdfPage: React.FC = () => {
                 {sourceFile.name}
               </p>
               <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                {formatFileSize(sourceFile.size)} · {pageCount} page{pageCount === 1 ? '' : 's'}
+                {formatFileSize(sourceFile.size)} · {pageCount} halaman
               </p>
             </div>
             <Button variant="outline" size="sm" onClick={resetDocument}>
               <FolderSync className="h-3.5 w-3.5" />
-              <span>Change PDF</span>
+              <span>Ganti PDF</span>
             </Button>
           </div>
         )}
@@ -256,7 +256,7 @@ export const SplitPdfPage: React.FC = () => {
 
       {errorMsg && (
         <ErrorState
-          title="Split Configuration Error"
+          title="Kesalahan Konfigurasi Pemisahan"
           message={errorMsg}
           onDismiss={() => setErrorMsg(null)}
         />
@@ -271,9 +271,9 @@ export const SplitPdfPage: React.FC = () => {
             accept=".pdf,application/pdf"
             acceptedExtensions={['pdf']}
             multiple={false}
-            title="Drop a PDF file here to split or extract pages"
-            description="Preview every page and split into custom ranges, intervals, or individual files."
-            helperText="SUPPORTED FORMAT: PDF"
+            title="Tarik & lepas file PDF di sini untuk memisahkan atau mengekstrak halaman"
+            description="Pratinjau setiap halaman lalu pisahkan menjadi rentang kustom, interval, atau file terpisah."
+            helperText="FORMAT DIDUKUNG: PDF"
             onValidationError={(msg) => setErrorMsg(msg)}
           />
         </div>
@@ -292,14 +292,14 @@ export const SplitPdfPage: React.FC = () => {
                 <CardContent className="p-5">
                   <FileList
                     count={outputs.length}
-                    title="Generated PDF Files"
-                    subtitle="Download split segments individually or bundle all into a ZIP file."
+                    title="File PDF Hasil Pemisahan"
+                    subtitle="Unduh bagian hasil pemisahan satu per satu atau gabungkan semuanya ke file ZIP."
                     headerActions={
                       outputs.length > 1 ? (
                         <Button size="sm" onClick={handleDownloadAllZip} disabled={zipLoading}>
                           <Archive className="h-3.5 w-3.5" />
                           <span>
-                            {zipLoading ? 'Creating ZIP...' : `Download All ZIP (${outputs.length})`}
+                            {zipLoading ? 'Membuat ZIP...' : `Unduh Semua ZIP (${outputs.length})`}
                           </span>
                         </Button>
                       ) : undefined
@@ -314,9 +314,7 @@ export const SplitPdfPage: React.FC = () => {
                         outputBlob={out.blob}
                         outputFilename={out.filename}
                         fileType="pdf"
-                        metaText={`${out.label} (${out.pageCount} page${
-                          out.pageCount === 1 ? '' : 's'
-                        })`}
+                        metaText={`${out.label} (${out.pageCount} halaman)`}
                       />
                     ))}
                   </FileList>
@@ -327,7 +325,7 @@ export const SplitPdfPage: React.FC = () => {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-foreground">
-                  Document Pages ({pageCount})
+                  Halaman Dokumen ({pageCount})
                 </h2>
                 {splitMode === 'select' ? (
                   <div className="flex items-center gap-2">
@@ -341,7 +339,7 @@ export const SplitPdfPage: React.FC = () => {
                       }
                     >
                       <CheckSquare className="h-3.5 w-3.5" />
-                      <span>Select All</span>
+                      <span>Pilih Semua</span>
                     </Button>
                     <Button
                       variant="outline"
@@ -350,12 +348,12 @@ export const SplitPdfPage: React.FC = () => {
                       disabled={selectedPages.size === 0}
                     >
                       <Square className="h-3.5 w-3.5" />
-                      <span>Clear</span>
+                      <span>Bersihkan</span>
                     </Button>
                   </div>
                 ) : (
                   <p className="text-xs text-muted-foreground">
-                    Click any page thumbnail to switch to Visual Selection mode.
+                    Klik thumbnail halaman mana saja untuk beralih ke mode Pilih Visual.
                   </p>
                 )}
               </div>
@@ -374,7 +372,7 @@ export const SplitPdfPage: React.FC = () => {
                       rotation={0}
                       selected={isIncluded}
                       showActions={false}
-                      badgeLabel={isIncluded ? 'Included' : undefined}
+                      badgeLabel={isIncluded ? 'Masuk' : undefined}
                       onToggleSelect={() => togglePageNumber(pageNum)}
                     />
                   )
@@ -387,9 +385,9 @@ export const SplitPdfPage: React.FC = () => {
           <div className="lg:col-span-4 space-y-5">
             <Card>
               <CardHeader className="pb-4">
-                <CardTitle className="text-base">Split Options</CardTitle>
+                <CardTitle className="text-base">Opsi Pemisahan</CardTitle>
                 <CardDescription>
-                  Choose how you want to divide your {pageCount}-page document.
+                  Pilih cara membagi dokumen {pageCount} halaman Anda.
                 </CardDescription>
               </CardHeader>
 
@@ -402,31 +400,31 @@ export const SplitPdfPage: React.FC = () => {
                   }}
                 >
                   <TabsList className="grid w-full grid-cols-2 h-auto gap-1 p-1">
-                    <TabsTrigger value="ranges">Page Ranges</TabsTrigger>
-                    <TabsTrigger value="interval">Fixed Interval</TabsTrigger>
-                    <TabsTrigger value="select">Visual Pick</TabsTrigger>
-                    <TabsTrigger value="every">Every Page</TabsTrigger>
+                    <TabsTrigger value="ranges">Rentang Halaman</TabsTrigger>
+                    <TabsTrigger value="interval">Interval Tetap</TabsTrigger>
+                    <TabsTrigger value="select">Pilih Visual</TabsTrigger>
+                    <TabsTrigger value="every">Tiap Halaman</TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="ranges" className="space-y-4 pt-3">
                     <div className="space-y-2">
-                      <Label htmlFor="range-input">Custom Page Ranges</Label>
+                      <Label htmlFor="range-input">Rentang Halaman Kustom</Label>
                       <Input
                         id="range-input"
-                        placeholder="e.g. 1-3, 4-6, 8"
+                        placeholder="contoh: 1-3, 4-6, 8"
                         value={rangeInput}
                         onChange={(e) => setRangeInput(e.target.value)}
                       />
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Separate ranges or single page numbers with commas (1 to {pageCount}). Each comma-separated range produces one PDF unless merged below.
+                        Pisahkan rentang atau nomor halaman dengan koma (1 sampai {pageCount}). Setiap rentang yang dipisahkan koma menghasilkan satu PDF kecuali digabungkan di bawah.
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between rounded-md border border-border p-3">
                       <div className="space-y-0.5 pr-2">
-                        <Label htmlFor="merge-ranges-switch">Merge ranges into 1 PDF</Label>
+                        <Label htmlFor="merge-ranges-switch">Gabungkan rentang jadi 1 PDF</Label>
                         <p className="text-[11px] text-muted-foreground">
-                          Combine all specified ranges into a single output file.
+                          Gabungkan semua rentang yang ditentukan ke dalam satu file output.
                         </p>
                       </div>
                       <Switch
@@ -439,7 +437,7 @@ export const SplitPdfPage: React.FC = () => {
 
                   <TabsContent value="interval" className="space-y-4 pt-3">
                     <div className="space-y-2">
-                      <Label htmlFor="interval-input">Pages per Split File</Label>
+                      <Label htmlFor="interval-input">Halaman per File</Label>
                       <Input
                         id="interval-input"
                         type="number"
@@ -449,15 +447,15 @@ export const SplitPdfPage: React.FC = () => {
                         onChange={(e) => setIntervalCount(e.target.value)}
                       />
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Splits the document every{' '}
+                        Memisahkan dokumen setiap{' '}
                         <span className="font-mono font-medium text-foreground">
                           {Math.max(1, Number(intervalCount) || 1)}
                         </span>{' '}
-                        page(s), producing{' '}
+                        halaman, menghasilkan{' '}
                         <span className="font-mono font-medium text-foreground">
                           {Math.ceil(pageCount / Math.max(1, Number(intervalCount) || 1))}
                         </span>{' '}
-                        separate PDF file(s).
+                        file PDF terpisah.
                       </p>
                     </div>
                   </TabsContent>
@@ -465,18 +463,18 @@ export const SplitPdfPage: React.FC = () => {
                   <TabsContent value="select" className="space-y-4 pt-3">
                     <div className="rounded-md border border-border bg-secondary/40 p-3 text-xs space-y-1">
                       <p className="font-semibold text-foreground">
-                        {selectedPages.size} of {pageCount} page(s) selected
+                        {selectedPages.size} dari {pageCount} halaman dipilih
                       </p>
                       <p className="text-muted-foreground leading-relaxed">
-                        Click thumbnails in the page grid to toggle which pages to extract.
+                        Klik thumbnail pada grid halaman untuk memilih halaman yang ingin diekstrak.
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between rounded-md border border-border p-3">
                       <div className="space-y-0.5 pr-2">
-                        <Label htmlFor="combine-selected-switch">Combine into one PDF</Label>
+                        <Label htmlFor="combine-selected-switch">Gabung jadi satu PDF</Label>
                         <p className="text-[11px] text-muted-foreground">
-                          Turn off to export each selected page as a separate PDF.
+                          Matikan untuk mengekspor tiap halaman terpilih menjadi PDF terpisah.
                         </p>
                       </div>
                       <Switch
@@ -490,10 +488,10 @@ export const SplitPdfPage: React.FC = () => {
                   <TabsContent value="every" className="space-y-3 pt-3">
                     <div className="rounded-md border border-border bg-secondary/40 p-3 text-xs space-y-1">
                       <p className="font-semibold text-foreground">
-                        Extract all {pageCount} single-page PDFs
+                        Ekstrak seluruh {pageCount} halaman menjadi PDF tunggal
                       </p>
                       <p className="text-muted-foreground leading-relaxed">
-                        Every page in this document will be exported as its own standalone PDF file.
+                        Setiap halaman dalam dokumen ini akan diekspor sebagai file PDF mandiri.
                       </p>
                     </div>
                   </TabsContent>
@@ -506,7 +504,7 @@ export const SplitPdfPage: React.FC = () => {
                 >
                   <Scissors className="h-4 w-4" />
                   <span>
-                    {statusState === 'processing' ? 'Splitting PDF...' : 'Split PDF Now'}
+                    {statusState === 'processing' ? 'Memisahkan PDF...' : 'Pisah PDF Sekarang'}
                   </span>
                 </Button>
 
@@ -518,7 +516,7 @@ export const SplitPdfPage: React.FC = () => {
                     disabled={zipLoading}
                   >
                     <Archive className="h-4 w-4" />
-                    <span>Download All as ZIP ({outputs.length})</span>
+                    <span>Unduh Semua sebagai ZIP ({outputs.length})</span>
                   </Button>
                 )}
               </CardContent>

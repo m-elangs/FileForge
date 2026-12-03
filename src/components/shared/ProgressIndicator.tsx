@@ -21,7 +21,7 @@ export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
     <div className={cn('space-y-1.5', className)}>
       {(label || detail !== undefined) && (
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-foreground">{label ?? 'Processing...'}</span>
+          <span className="font-medium text-foreground">{label ?? 'Memproses...'}</span>
           <span className="font-mono text-muted-foreground tabular-nums">
             {detail ?? `${clamped}%`}
           </span>
