@@ -5,6 +5,7 @@ import {
   Combine,
   LayoutGrid,
   Scissors,
+  ArrowLeftRight,
   ShieldCheck,
   Zap,
   WifiOff,
@@ -53,6 +54,15 @@ const tools = [
     icon: Scissors,
     formats: 'Rentang · ZIP',
     ctaLabel: 'Pisah PDF',
+  },
+  {
+    title: 'Konversi File',
+    description:
+      'Ubah format gambar ke PDF, Word (.docx) & PowerPoint (.pptx) ke PDF, PDF ke gambar, hingga konversi format gambar & teks.',
+    href: '/convert',
+    icon: ArrowLeftRight,
+    formats: 'JPG · DOCX · PPTX · PDF',
+    ctaLabel: 'Konversi File',
   },
 ]
 
@@ -128,7 +138,7 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p className="max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-              Kompres, gabungkan, atur halaman, dan pisahkan dokumen Anda langsung di browser.
+              Kompres, ubah format, gabungkan, atur halaman, dan pisahkan dokumen Anda langsung di browser.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -172,7 +182,7 @@ export const HomePage: React.FC = () => {
                 Alat Utama
               </p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-                Empat utilitas esensial yang dirancang untuk presisi
+                Lima utilitas esensial yang dirancang untuk presisi
               </h2>
             </div>
             <p className="text-sm text-muted-foreground max-w-md">
@@ -180,7 +190,7 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((tool) => (
               <ToolCard key={tool.href} {...tool} />
             ))}

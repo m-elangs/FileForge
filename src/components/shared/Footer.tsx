@@ -49,6 +49,11 @@ export const Footer: React.FC = () => {
                   Pisah PDF
                 </Link>
               </li>
+              <li>
+                <Link to="/convert" className="hover:text-foreground transition-colors">
+                  Konversi File
+                </Link>
+              </li>
             </ul>
           </div>
 

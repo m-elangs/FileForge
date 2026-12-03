@@ -1,6 +1,8 @@
 import React from 'react'
 import {
   FileText,
+  FileSpreadsheet,
+  Presentation,
   Image as ImageIcon,
   GripVertical,
   Trash2,
@@ -24,7 +26,7 @@ export interface FileCardProps {
   outputBlob?: Blob | null
   outputFilename?: string
   thumbnailUrl?: string | null
-  fileType?: 'image' | 'pdf'
+  fileType?: 'image' | 'pdf' | 'document' | 'presentation' | 'text'
   metaText?: string
   status?: 'idle' | 'processing' | 'done' | 'optimal' | 'error'
   statusNote?: string
@@ -110,6 +112,12 @@ export const FileCard: React.FC<FileCardProps> = ({
             />
           ) : fileType === 'image' ? (
             <ImageIcon className="h-5 w-5 text-muted-foreground" />
+          ) : fileType === 'document' ? (
+            <FileText className="h-5 w-5 text-indigo-600" />
+          ) : fileType === 'presentation' ? (
+            <Presentation className="h-5 w-5 text-orange-600" />
+          ) : fileType === 'text' ? (
+            <FileSpreadsheet className="h-5 w-5 text-slate-600" />
           ) : (
             <FileText className="h-5 w-5 text-muted-foreground" />
           )}

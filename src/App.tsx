@@ -7,6 +7,7 @@ import { CompressPage } from '@/pages/CompressPage'
 import { MergePdfPage } from '@/pages/MergePdfPage'
 import { OrganizePdfPage } from '@/pages/OrganizePdfPage'
 import { SplitPdfPage } from '@/pages/SplitPdfPage'
+import { ConvertPage } from '@/pages/ConvertPage'
 import { PrivacyPage } from '@/pages/PrivacyPage'
 import { AboutPage } from '@/pages/AboutPage'
 
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
             <Route path="/merge-pdf" element={<MergePdfPage />} />
             <Route path="/organize-pdf" element={<OrganizePdfPage />} />
             <Route path="/split-pdf" element={<SplitPdfPage />} />
+            <Route path="/convert" element={<ConvertPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

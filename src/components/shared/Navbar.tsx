@@ -6,6 +6,7 @@ import {
   Combine,
   LayoutGrid,
   Scissors,
+  ArrowLeftRight,
   ShieldCheck,
   Menu,
   X,
@@ -18,6 +19,7 @@ const navItems = [
   { to: '/merge-pdf', label: 'Gabung PDF', icon: Combine },
   { to: '/organize-pdf', label: 'Atur Halaman', icon: LayoutGrid },
   { to: '/split-pdf', label: 'Pisah PDF', icon: Scissors },
+  { to: '/convert', label: 'Konversi', icon: ArrowLeftRight },
 ]
 
 export const Navbar: React.FC = () => {
